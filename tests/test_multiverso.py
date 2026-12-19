@@ -18,7 +18,8 @@ class TestMultiverso(unittest.TestCase):
             "Tierra-616": ["Iron Man", "Thor", "Hulk"],
             "Tierra-838": ["Doctor Strange", "Capitana Marvel"],
             "Tierra-199999": ["Spider-Man", "Ant-Man"],
-            "Tierra-120703": ["Spider-Man", "Gwen Stacy"]
+            "Tierra-120703": ["Spider-Man", "Gwen Stacy"],
+            "Tierra-Arácnida": ["Miles Morales", "Spider-Gwen"]
         })
 
     def test_contar_heroes(self):
@@ -53,6 +54,16 @@ class TestMultiverso(unittest.TestCase):
     def test_universo_spiderman(self):
         self.assertEqual(
             contar_heroes("Tierra-120703"), 2
+        )
+
+
+    def test_universo_aracnido(self):
+        self.assertEqual(
+            contar_heroes("Tierra-Arácnida"), 2
+        )
+        self.assertIn(
+            "Miles Morales",
+            obtener_heroes("Tierra-Arácnida")
         )
 
 
