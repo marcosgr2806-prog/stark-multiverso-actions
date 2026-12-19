@@ -18,7 +18,8 @@ class TestMultiverso(unittest.TestCase):
             "Tierra-616": ["Iron Man", "Thor", "Hulk"],
             "Tierra-838": ["Doctor Strange", "Capitana Marvel"],
             "Tierra-199999": ["Spider-Man", "Ant-Man"],
-            "Tierra-120703": ["Spider-Man", "Gwen Stacy"]
+            "Tierra-120703": ["Spider-Man", "Gwen Stacy"],
+            "Tierra-Mística": ["Doctor Strange", "Wong", "Doctor Strange"]
         })
 
     def test_contar_heroes(self):
@@ -54,6 +55,23 @@ class TestMultiverso(unittest.TestCase):
         self.assertEqual(
             contar_heroes("Tierra-120703"), 2
         )
+
+
+    def test_universo_mistico(self):
+        self.assertEqual(
+            contar_heroes("Tierra-Mística"), 3
+        )
+        self.assertTrue(
+            existe_heroe("Tierra-Mística", "Clea")
+        )
+
+    def test_sin_heroes_duplicados(self):
+        for universo, heroes in universos.items():
+            with self.subTest(universo=universo):
+                self.assertEqual(
+                    len(heroes), len(set(heroes)),
+                    f"Héroe duplicado en {universo}"
+                )
 
 
 if __name__ == "__main__":
