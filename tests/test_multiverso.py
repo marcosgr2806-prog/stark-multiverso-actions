@@ -49,5 +49,11 @@ class TestMultiverso(unittest.TestCase):
         )
 
 
+    def test_universo_spiderman(self):
+        self.assertEqual(
+            contar_heroes("Tierra-120703"), 2
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
