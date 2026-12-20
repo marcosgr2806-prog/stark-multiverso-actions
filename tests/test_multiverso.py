@@ -58,7 +58,6 @@ class TestMultiverso(unittest.TestCase):
             contar_heroes("Tierra-120703"), 2
         )
 
-
     def test_universo_asgard(self):
         self.assertEqual(
             contar_heroes("Tierra-Asgard"), 3
@@ -74,7 +73,6 @@ class TestMultiverso(unittest.TestCase):
         self.assertIn(
             "Miles Morales",
             obtener_heroes("Tierra-Arácnida")
-        )
         )
 
     def test_universo_mistico(self):
