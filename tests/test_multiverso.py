@@ -5,6 +5,7 @@ from multiverso import (
     contar_heroes,
     agregar_heroe,
     existe_heroe,
+    transferir_heroe,
     universos
 )
 
@@ -90,6 +91,40 @@ class TestMultiverso(unittest.TestCase):
                     len(heroes), len(set(heroes)),
                     f"Héroe duplicado en {universo}"
                 )
+
+
+    # --- Misión Vision: transferir héroes ---
+
+    def test_transferir_heroe(self):
+        resultado = transferir_heroe("Tierra-616", "Tierra-838", "Hulk")
+        self.assertTrue(resultado)
+        self.assertFalse(existe_heroe("Tierra-616", "Hulk"))
+        self.assertTrue(existe_heroe("Tierra-838", "Hulk"))
+        self.assertEqual(contar_heroes("Tierra-616"), 2)
+        self.assertEqual(contar_heroes("Tierra-838"), 3)
+
+    def test_transferir_a_universo_nuevo(self):
+        self.assertTrue(
+            transferir_heroe("Tierra-616", "Tierra-Nueva", "Thor")
+        )
+        self.assertEqual(obtener_heroes("Tierra-Nueva"), ["Thor"])
+
+    def test_transferir_heroe_inexistente(self):
+        self.assertFalse(
+            transferir_heroe("Tierra-616", "Tierra-838", "Thanos")
+        )
+        self.assertEqual(contar_heroes("Tierra-616"), 3)
+        self.assertEqual(contar_heroes("Tierra-838"), 2)
+
+    def test_transferir_sin_duplicar(self):
+        # Spider-Man ya existe en Tierra-120703: no se duplica ni se pierde
+        self.assertFalse(
+            transferir_heroe("Tierra-199999", "Tierra-120703", "Spider-Man")
+        )
+        self.assertTrue(existe_heroe("Tierra-199999", "Spider-Man"))
+        self.assertEqual(
+            obtener_heroes("Tierra-120703").count("Spider-Man"), 1
+        )
 
 
 if __name__ == "__main__":
