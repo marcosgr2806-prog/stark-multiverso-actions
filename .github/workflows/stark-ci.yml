@@ -30,6 +30,7 @@ jobs:
         run: |
           python -m py_compile multiverso.py
           python -m py_compile generar_informe.py
+          python -m py_compile tests/test_multiverso.py
 
   ejecutar-pruebas:
     name: Ejecutar pruebas unitarias
