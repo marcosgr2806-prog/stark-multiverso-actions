@@ -6,6 +6,7 @@ from multiverso import (
     agregar_heroe,
     existe_heroe,
     transferir_heroe,
+    buscar_heroe,
     universos
 )
 
@@ -125,6 +126,41 @@ class TestMultiverso(unittest.TestCase):
         self.assertEqual(
             obtener_heroes("Tierra-120703").count("Spider-Man"), 1
         )
+
+
+    # --- Reto individual: Misión Doctor Strange - buscar universos ---
+
+    def test_buscar_heroe_en_varios_universos(self):
+        """Funcionamiento normal: un héroe presente en varios universos."""
+        self.assertEqual(
+            buscar_heroe("Spider-Man"),
+            ["Tierra-199999", "Tierra-120703"]
+        )
+        self.assertEqual(
+            buscar_heroe("Thor"),
+            ["Tierra-616", "Tierra-Asgard"]
+        )
+
+    def test_buscar_heroe_inexistente(self):
+        """Caso límite: héroe que no está en ningún universo."""
+        self.assertEqual(buscar_heroe("Thanos"), [])
+        self.assertEqual(buscar_heroe(""), [])
+
+    def test_buscar_heroe_tras_transferencia(self):
+        """Caso límite: la búsqueda refleja los cambios del multiverso."""
+        transferir_heroe("Tierra-616", "Tierra-838", "Hulk")
+        self.assertEqual(buscar_heroe("Hulk"), ["Tierra-838"])
+
+    def test_buscar_heroe_dato_incorrecto(self):
+        """Situación incorrecta: el nombre no es un texto."""
+        with self.assertRaises(TypeError):
+            buscar_heroe(None)
+        with self.assertRaises(TypeError):
+            buscar_heroe(["Thor"])
+
+    def test_buscar_heroe_distingue_mayusculas(self):
+        """Situación incorrecta: un nombre mal escrito no encuentra nada."""
+        self.assertEqual(buscar_heroe("thor"), [])
 
 
 if __name__ == "__main__":

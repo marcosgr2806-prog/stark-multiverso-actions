@@ -54,6 +54,23 @@ def transferir_heroe(origen, destino, heroe):
     return True
 
 
+
+def buscar_heroe(heroe):
+    """Devuelve la lista de universos en los que aparece un héroe.
+
+    La búsqueda es exacta y respeta el orden del diccionario. Si el héroe no
+    aparece en ningún universo, devuelve una lista vacía. Si el dato recibido
+    no es un texto, lanza TypeError.
+    """
+    if not isinstance(heroe, str):
+        raise TypeError("El nombre del héroe debe ser un texto")
+    return [
+        universo
+        for universo, heroes in universos.items()
+        if heroe in heroes
+    ]
+
+
 if __name__ == "__main__":
     print("=== SISTEMA STARK MULTIVERSO ===")
     for nombre in universos:
